@@ -132,6 +132,7 @@ import {
   LocalLibrary,
   LibraryBooksOutlined,
 } from "@mui/icons-material";
+import { ReactElement } from "react";
 
 const iconComponents = {
   Dashboard,
@@ -285,7 +286,7 @@ export const getIconComponent = (
   iconName: string,
   textColor = "text-orange-600",
   fontSize = "27px",
-): JXS.Element => {
+): ReactElement => {
   const IconComponent = iconComponents[iconName as keyof typeof iconComponents];
 
   if (!IconComponent) {

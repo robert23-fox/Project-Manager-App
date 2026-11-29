@@ -1,5 +1,5 @@
 import { useContextApp } from "@/app/contextApp";
-import { Project, Task } from "@/app/Data/AllProjects";
+import { Project, Task, PriorityLevel } from "@/app/Data/AllProjects";
 import {
   createContext,
   useContext,
@@ -49,7 +49,7 @@ export type SortingDropDownPosition = {
 
 export type Priority = {
   id: number;
-  name: string;
+  name: PriorityLevel;
   icon: React.ReactNode;
   isSelected: boolean;
 };

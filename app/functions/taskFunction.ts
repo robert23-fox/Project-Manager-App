@@ -31,7 +31,7 @@ export async function addNewTask({
   task: FormDataTask;
   selectedIcon: IconData | null;
   priority: Priority | null;
-  project: Project;
+  project: Project | null;
   allProjects: Project[];
   chosenProject: Project | null;
   allTasks: Task[];
@@ -74,6 +74,9 @@ export async function addNewTask({
 
   // Add new task in the database
   const addNewTaskInDB = async () => {
+    if (!project) {
+      throw new Error("There is no project");
+    }
     try {
       const response = await fetch("/api/projects", {
         method: "PUT",
@@ -208,7 +211,7 @@ export async function deleteTask({
   setAllTasks,
   setChosenProject,
   setAllProjects,
-}: DeleteTaskProps): void {
+}: DeleteTaskProps): Promise<void> {
   // 1.
   const updateAllProjects = allProjects.map((project) => ({
     ...project,
@@ -355,7 +358,7 @@ export async function updateStatus({
     }
 
     const result = await response.json();
-
+    ``;
     console.log("Task status updated successfully:", result);
   } catch (error) {
     console.error("Failed updating project status:", error);

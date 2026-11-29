@@ -1,5 +1,7 @@
 import { v4 as uuidv4 } from "uuid";
 
+export type PriorityLevel = "Low" | "Medium" | "High";
+
 export type Task = {
   id: string;
   title: string;
