@@ -71,9 +71,12 @@ export async function GET() {
 
     return NextResponse.json({ projects });
   } catch (error) {
-    console.error("[GET] Error:", error);
+    console.error("GET /api/projects error:", error);
 
-    return NextResponse.json({ message: "Failet to get the project" });
+    return NextResponse.json(
+      { message: "Failed to get projects" },
+      { status: 500 },
+    );
   }
 }
 

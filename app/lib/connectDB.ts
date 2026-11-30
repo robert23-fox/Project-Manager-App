@@ -1,23 +1,44 @@
 import mongoose from "mongoose";
 
-export async function connectDB(): Promise<void> {
-  console.log("[MongoDB] starting connecting....");
+const MONGODB_URL = process.env.MONGODB_URL;
 
-  const url = process.env.MONGODB_URL;
+if (!MONGODB_URL) {
+  throw new Error("MONGODB_URL is missing");
+}
 
-  if (!url) {
-    throw new Error("MONGODB_URL is missing. Check your .env.local file");
+const mongoUrl: string = MONGODB_URL;
+
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+}
+
+declare global {
+  var mongooseCache: MongooseCache | undefined;
+}
+
+const cached: MongooseCache =
+  global.mongooseCache ??
+  (global.mongooseCache = {
+    conn: null,
+    promise: null,
+  });
+
+async function connectDB(): Promise<typeof mongoose> {
+  if (cached.conn) {
+    return cached.conn;
   }
 
-  if (mongoose.connection.readyState === 1) {
-    console.log("[MongoDB] Already connected.");
-    return;
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(mongoUrl);
   }
 
   try {
-    await mongoose.connect(url);
-    console.log("[MongoDB] connected successfully!");
+    cached.conn = await cached.promise;
+    console.log("[MongoDB] Connected successfully");
+    return cached.conn;
   } catch (error) {
+    cached.promise = null;
     console.error("[MongoDB] Connection failed:", error);
     throw error;
   }
